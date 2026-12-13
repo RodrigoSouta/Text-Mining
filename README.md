@@ -27,4 +27,6 @@ The intermediate `tmp/` folder is ignored by Git; regenerate it by running prepr
 
 ## Modeling notes
 
-The classifier combines TF-IDF with artist, featured-artist, section, lyric-structure, release-year, and views features. Artist-prior and same-artist score adjustments are selected on an inner split; the outer holdout is used for assessment. Sentence embeddings are optional and off by default.
+The classifier uses only the lyrics and the song title. Artist, featured artists, release year and views are excluded from genre prediction as data leakage, they are used in the sentiment analysis instead.
+
+Model combines six branches (word TF-IDF with chi-squared selection, character n-grams, title, chorus, verse, and lyric-style statistics) with a LinearSVC and per-genre score offsets. All choices are made on an inner split; the outer holdout is used once for assessment (Macro-F1 0.590).
